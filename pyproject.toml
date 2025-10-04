@@ -1,0 +1,30 @@
+[project]
+name = "netpulse"
+version = "0.1.0"
+description = "Infrastructure and uptime monitoring with SOP based alerting, escalation and shift reports"
+readme = "README.md"
+authors = [{ name = "Ayushi Vaishnav" }]
+requires-python = ">=3.14"
+dependencies = [
+    "dnspython>=2.9.2",
+    "fastapi>=0.165.0",
+    "httpx>=0.29.0",
+    "psutil>=7.2.2",
+    "pyyaml>=6.0.4",
+    "uvicorn[standard]>=0.55.0",
+]
+
+[project.scripts]
+netpulse = "netpulse.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
