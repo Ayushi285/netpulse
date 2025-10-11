@@ -1,0 +1,57 @@
+# NetPulse configuration. Edit targets to match your lab or home network.
+interval_seconds: 30
+database: netpulse.db
+
+escalation:
+  l2_after_minutes: 15     # unacknowledged incidents escalate to L2 after this
+  webhook_url: ""          # optional: Slack/Discord/Teams compatible JSON webhook
+
+targets:
+  - name: local-machine
+    kind: system
+    severity: high
+    group: servers
+    cpu_max: 90
+    mem_max: 95
+    disk_max: 90
+
+  - name: gateway-ping
+    kind: ping
+    host: 1.1.1.1          # replace with your router IP, e.g. 192.168.1.1
+    severity: critical
+    group: network
+
+  - name: google-dns
+    kind: ping
+    host: 8.8.8.8
+    severity: high
+    group: network
+
+  - name: dns-resolution
+    kind: dns
+    host: example.com
+    record: A
+    severity: high
+    group: network
+
+  - name: example-website
+    kind: http
+    url: https://example.com
+    expect_status: 200
+    severity: medium
+    group: web
+
+  - name: github-tls
+    kind: tls
+    host: github.com
+    tls_warn_days: 14
+    severity: medium
+    group: web
+
+  - name: local-web-server
+    kind: tcp              # start one with: python3 -m http.server 8000
+    host: 127.0.0.1
+    port: 8000
+    severity: low
+    group: lab
+    fail_threshold: 2
